@@ -8,8 +8,6 @@
 
 Portfólio profissional desenvolvido com React, JavaScript e Vite para apresentar minha trajetória como desenvolvedor de software, minhas competências técnicas, experiências profissionais e projetos.
 
-Sou bacharel em Ciência da Computação pela Universidade Federal Rural de Pernambuco (UFRPE), com dois anos de experiência em desenvolvimento Full-Stack, atuando na construção e manutenção de aplicações web. Tenho foco em desenvolvimento Back-End com Python, Django, Java e Spring Boot, além de experiência com tecnologias Front-End e bancos de dados relacionais.
-
 ## Portfólio online
 
 **[Acessar portfólio — eduardo-felipe.vercel.app](https://eduardo-felipe.vercel.app)**
