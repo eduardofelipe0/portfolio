@@ -1,0 +1,109 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  margin-left: 24px;
+  padding-left: 37px;
+  border-left: 1px solid #30445e;
+}
+
+.experience-card {
+  position: relative;
+  padding: 28px 30px;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -57px;
+  top: 26px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #3c618a;
+  background: #14233b;
+  border-radius: 10px;
+  color: var(--color-primary-light);
+}
+
+.experience-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.experience-top h3 {
+  font-size: 1.14rem;
+}
+
+.experience-top>span {
+  font: 400 .75rem var(--font-code);
+  color: var(--color-primary-light);
+  white-space: nowrap;
+}
+
+.experience-card p {
+  color: var(--color-text-secondary);
+  font-size: .94rem;
+}
+
+.experience-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 17px 0;
+  color: var(--color-text-secondary);
+  font-size: .88rem;
+}
+
+.experience-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.experience-list svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: #71cdb5;
+}
+
+@media (max-width:650px) {
+  .timeline {
+    margin-left: 14px;
+    padding-left: 22px;
+  }
+  .timeline-marker {
+    left: -38px;
+    width: 30px;
+    height: 30px;
+  }
+  .timeline-marker svg {
+    width: 16px;
+    height: 16px;
+  }
+  .experience-card {
+    padding: 20px 17px;
+  }
+  .experience-top {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+.experience-top { align-items: flex-start; margin-bottom: 18px; }
+.experience-card .experience-company { color: var(--color-primary-light); font-weight: 600; margin-top: 4px; }
+.experience-card .experience-location { display: flex; align-items: center; gap: 6px; font-size: .8rem; margin-top: 4px; }
+.experience-date { display: grid; gap: 5px; text-align: right; font: 400 .75rem/1.5 var(--font-code); color: var(--color-primary-light); flex-shrink: 0; }
+.experience-date small { color: var(--color-text-secondary); font-size: .72rem; }
+.experience-areas { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; margin: 23px 0; }
+.experience-area { border-top: 1px solid var(--color-border); padding-top: 15px; }
+.experience-area h4 { font-size: .95rem; color: var(--color-text); }
+.experience-area .experience-list { margin: 12px 0 0; }
+@media (max-width:850px) { .experience-areas { grid-template-columns: 1fr; gap: 15px; } }
+@media (max-width:650px) { .experience-date { text-align: left; margin-top: 4px; } }

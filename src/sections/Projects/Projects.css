@@ -1,0 +1,15 @@
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 22px;
+}
+
+@media (max-width:680px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (min-width:1050px) { .projects-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (min-width:681px) and (max-width:1049px) { .projects-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; width: min(100%, calc((100% - 22px)/2)); justify-self: center; } }

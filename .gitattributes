@@ -1,0 +1,13 @@
+# Normalização de arquivos de texto
+* text=auto
+
+# Arquivos binários
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.gif binary
+*.woff binary
+*.woff2 binary
