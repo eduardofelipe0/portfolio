@@ -1,95 +1,103 @@
-# Eduardo Felipe | Portfólio
+# Portfólio Profissional — Eduardo Felipe da Silva
 
-Portfólio profissional de uma página, com foco em desenvolvimento back-end e experiência Full-Stack. Construído em React, JavaScript, Vite e CSS puro, com componentes reutilizáveis, navegação responsiva e conteúdo separado em arquivos de dados.
+Portfólio profissional desenvolvido com React, JavaScript e Vite para apresentar minha trajetória como desenvolvedor de software, minhas competências técnicas, experiências profissionais e projetos.
 
-## Executar localmente
+Sou bacharel em Ciência da Computação pela Universidade Federal Rural de Pernambuco (UFRPE), com dois anos de experiência em desenvolvimento Full-Stack, atuando na construção e manutenção de aplicações web. Tenho foco em desenvolvimento Back-End com Python, Django, Java e Spring Boot, além de experiência com tecnologias Front-End e bancos de dados relacionais.
 
-Pré-requisito: Node.js 22 ou superior (ou uma versão compatível com o Vite instalado), npm e acesso ao registro npm para instalar dependências.
+## Tecnologias utilizadas
 
-Extraia o ZIP e abra a pasta `portfolio` no VS Code. No terminal, execute:
+| Tecnologia | Aplicação no projeto |
+| --- | --- |
+| React | Construção da interface e componentização |
+| JavaScript | Gerenciamento de estado, eventos e renderização dinâmica |
+| Vite | Ambiente de desenvolvimento e build de produção |
+| HTML5 e JSX | Estrutura semântica da interface |
+| CSS3 | Estilização, responsividade, Flexbox, Grid e transições |
+| SVG e WebP | Ícones e imagens das aplicações apresentadas |
+| ESLint | Análise estática e padronização do código |
+| Git e GitHub | Controle de versão e gerenciamento do código-fonte |
 
-```powershell
-npm install
-npm run dev
-```
+## Funcionalidades
 
-Abra o endereço indicado no terminal (geralmente `http://localhost:5173`).
+- Apresentação profissional com resumo da trajetória e competências técnicas.
+- Seção de experiências profissionais, formação acadêmica e certificações.
+- Projetos em destaque com descrição, funcionalidades, tecnologias e links para os repositórios.
+- Galerias interativas com capturas reais das aplicações, miniaturas e legendas descritivas.
+- Download do currículo em PDF e acesso aos canais de contato profissionais.
+- Layout responsivo, menu adaptado para dispositivos móveis e navegação entre seções.
+- Recursos de acessibilidade, incluindo navegação por teclado, textos alternativos e foco visível.
 
-**Se você já criou um projeto Vite:** faça backup dele. Você pode usar este projeto independente em outra pasta, ou substituir apenas `src/`, `public/` e `index.html` do projeto original pelo conteúdo deste pacote, preservando seu `package.json`, seu `package-lock.json` e suas configurações do Vite/ESLint. Nesse segundo caso, rode `npm run dev` na pasta original. Não é necessário instalar Lucide: os ícones deste projeto são SVG locais.
+## Projetos em destaque
 
-## Personalização antes de publicar
+| Projeto | Descrição | Tecnologias |
+| --- | --- | --- |
+| [Sistema de Análise de Velocidade](https://github.com/eduardofelipe0/analise-velocidade) | Processamento de arquivos CSV, identificação de episódios de excesso de velocidade e ranking de veículos por pontuação. | Java, Spring Boot, Angular, JUnit |
+| [Sistema de Controle de Portaria](https://github.com/eduardofelipe0/controle-portaria) | Gerenciamento de entradas, objetos e usuários, com autenticação e controle de acesso por perfil. | Java, Spring Boot, Spring Security, Thymeleaf, MySQL, Bootstrap |
+| [django-dsgov](https://pypi.org/project/django-dsgov/) | Biblioteca open source para integração do Design System GOV.BR a aplicações Django, desenvolvida em coautoria. | Python, Django, HTML |
 
-1. O e-mail, GitHub e LinkedIn já estão configurados em `src/data/profile.js`. Revise os dados públicos antes de publicar.
-2. O currículo de uma página já está em `public/curriculo.pdf`, em uma cópia sem o telefone pessoal. Você pode substituí-lo por uma versão atualizada. Não publique informações que deseja manter privadas.
-3. Opcional: coloque sua foto em `public/foto.jpg` e defina `photo: 'foto.jpg'`. Sem foto, a seção inicial exibe um painel de código ilustrativo.
-4. Em `src/data/projects.js`, confirme descrições, tecnologias e adicione URLs reais nos campos `repository` e `demo`. Um projeto pode ter apenas um link ou nenhum. Os cartões usam ilustrações de interface, não capturas de tela dos sistemas reais. Verifique se é permitido publicar informações de projetos profissionais.
-5. As experiências, empresas e períodos foram preenchidos a partir dos currículos. Revise `src/data/experience.js` e `src/data/education.js` (formação e cursos). Datas e instituições emissoras dos cursos não foram informadas, por isso não foram inventadas. A duração de 10 meses do estágio de TI segue o currículo do LinkedIn.
-6. Ajuste os conhecimentos em `src/data/skills.js` e os textos de apresentação em `src/sections/Hero/Hero.jsx` e `src/sections/About/About.jsx`. React foi identificado como aprendizado, não experiência profissional.
-7. Edite a descrição e o título do navegador em `index.html`, se necessário.
+## Arquitetura do projeto
 
-## Arquitetura
+A aplicação é estruturada em componentes reutilizáveis e seções independentes, com os dados profissionais separados da camada de apresentação. Essa organização facilita a manutenção, a atualização do conteúdo e a evolução da interface.
 
 ```text
 portfolio/
-├── public/               # favicon e futuros arquivos públicos
+├── public/                # Currículo em PDF e favicon
 ├── src/
-│   ├── assets/images/    # espaço para imagens importadas
-│   ├── components/       # Header, Footer, Icon, ProjectCard, SectionTitle
-│   ├── data/             # perfil, projetos, tecnologias, experiências
-│   ├── sections/         # Hero, About, Skills, Experience, Projects, Education, Contact
-│   ├── App.jsx           # composição da página
-│   ├── App.css           # estrutura da aplicação
-│   ├── index.css         # variáveis CSS e estilos globais
-│   └── main.jsx          # inicialização do React
+│   ├── assets/images/     # Capturas de tela dos projetos
+│   ├── components/        # Componentes reutilizáveis da interface
+│   ├── data/              # Perfil, tecnologias, experiências e projetos
+│   ├── sections/          # Seções do portfólio
+│   ├── App.jsx            # Composição da aplicação
+│   ├── App.css            # Estilos da estrutura principal
+│   ├── index.css          # Estilos globais e variáveis CSS
+│   └── main.jsx           # Ponto de entrada da aplicação
 ├── index.html
 ├── eslint.config.js
 ├── vite.config.js
-└── package.json
+├── package.json
+└── README.md
 ```
 
-## Como o código funciona
+O projeto funciona como uma aplicação de página única (SPA), com navegação por âncoras. Não depende de um servidor Back-End ou banco de dados para sua execução.
 
-- `main.jsx` cria a raiz React e renderiza `App`.
-- `App.jsx` reúne as seções na ordem em que aparecem na página.
-- Componentes são funções que retornam JSX. `ProjectCard` recebe `project` como prop; `SectionTitle` recebe título, número e descrição. Isso permite reutilizar a estrutura sem copiar o código.
-- `map()` converte os arrays de dados em componentes e listas. A prop `key` identifica os elementos de cada lista.
-- Renderização condicional (`&&` e ternário) exibe links somente quando há valores configurados.
-- O menu móvel e os detalhes dos projetos usam `details` e `summary`, elementos HTML nativos. Eventos React fecham o menu quando o usuário escolhe uma seção ou pressiona Escape. Não há necessidade de estado React para essas interações simples.
-- `publicFile()` combina o caminho público com `import.meta.env.BASE_URL`, permitindo disponibilizar a aplicação em uma subpasta de hospedagem estática.
-- CSS Grid, Flexbox e media queries adaptam a interface para telas menores. As cores e tipografia estão centralizadas em `src/index.css`.
+## Execução local
 
-## Verificação e versão de produção
+### Pré-requisitos
 
-```powershell
-npm run lint
-npm run build
-npm run preview
+- Git
+- Node.js (versão LTS compatível com o Vite 6, como Node.js 22)
+- npm
+
+Clone o repositório e instale as dependências:
+
+```bash
+git clone https://github.com/eduardofelipe0/portfolio.git
+cd portfolio
+npm install
 ```
 
-O build gera `dist/`, que não deve ser versionado. `preview` serve o build localmente. Confira a navegação, links, download do currículo e responsividade antes da publicação.
+Inicie o ambiente de desenvolvimento:
 
-**Estado da entrega:** o código JSX foi verificado com um transpiler local e a interface foi inspecionada em uma prévia de navegador com runtime React disponível offline. A versão inicial passou no ESLint e build no computador do autor. Nesta atualização, valide novamente localmente com os comandos acima; o registro npm não estava acessível no ambiente de criação. O `package-lock.json` será criado pelo npm na primeira instalação; inclua-o no Git depois de validar. A fonte pode variar quando o Google Fonts não estiver acessível (há fontes alternativas no CSS).
-
-## Publicação
-
-Após preencher os dados pessoais e validar os comandos, crie um repositório vazio no GitHub. Na pasta do projeto:
-
-```powershell
-git init
-git add .
-git commit -m "feat: cria portfólio profissional em React"
-git branch -M main
-git remote add origin URL_DO_SEU_REPOSITORIO
-git push -u origin main
+```bash
+npm run dev
 ```
 
-Se já houver um repositório Git, não repita `git init` nem `git remote add` sem verificar a configuração atual.
+Acesse o endereço informado no terminal, normalmente `http://localhost:5173`.
 
-Na Vercel, importe o repositório, selecione Vite (se necessário), use `npm run build` e diretório de saída `dist`. A publicação também pode ser feita em um serviço estático como GitHub Pages, publicando a pasta `dist` com um fluxo de deploy. O `base: './'` do Vite permite os recursos relativos para este site de página única.
+## Qualidade de código e build
 
-Nenhum backend ou banco de dados é necessário. Os links de contato são links diretos; não há formulário de envio nem serviço de e-mail configurado.
+| Comando | Descrição |
+| --- | --- |
+| `npm run lint` | Verifica o código JavaScript e JSX com ESLint. |
+| `npm run build` | Gera a versão otimizada para produção na pasta `dist/`. |
+| `npm run preview` | Permite visualizar localmente o build de produção. |
 
-## Atualização da seção de projetos
+## Contato
 
-A seção de projetos agora utiliza capturas reais das aplicações `analise-velocidade` e `controle-portaria`.
-Os cards exibem uma imagem de capa e um botão **Ver telas**, que abre uma galeria com miniaturas e descrição das funcionalidades mostradas em cada tela.
+**Eduardo Felipe da Silva**  
+Desenvolvedor Back-End | Experiência Full-Stack
+
+- [LinkedIn](https://www.linkedin.com/in/eduardo-fsilva/)
+- [GitHub](https://github.com/eduardofelipe0)
+- [E-mail](mailto:du.felipesilva@gmail.com)
+- [Currículo profissional (PDF)](public/curriculo.pdf)
