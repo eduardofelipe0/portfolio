@@ -8,9 +8,13 @@
 
 Portfólio profissional desenvolvido com React, JavaScript e Vite para apresentar minha trajetória como desenvolvedor de software, minhas competências técnicas, experiências profissionais e projetos.
 
+[![Portfolio CI](https://github.com/eduardofelipe0/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/eduardofelipe0/portfolio/actions/workflows/ci.yml)
+
 ## Portfólio online
 
 **[Acessar portfólio — eduardo-felipe.vercel.app](https://eduardo-felipe.vercel.app)**
+
+**[English version](https://eduardo-felipe.vercel.app/?lang=en)**
 
 ## Tecnologias utilizadas
 
@@ -25,6 +29,9 @@ Portfólio profissional desenvolvido com React, JavaScript e Vite para apresenta
 | ESLint | Análise estática e padronização do código |
 | Git e GitHub | Controle de versão e gerenciamento do código-fonte |
 | Vercel | Hospedagem em produção e deploy automatizado |
+| Vercel Web Analytics | Métricas agregadas de acesso |
+| GitHub Actions | Integração contínua (lint e build) |
+| React Context e localStorage | Internacionalização e persistência da preferência de idioma |
 
 ## Funcionalidades
 
@@ -35,6 +42,10 @@ Portfólio profissional desenvolvido com React, JavaScript e Vite para apresenta
 - Download do currículo em PDF e acesso aos canais de contato profissionais.
 - Layout responsivo, menu adaptado para dispositivos móveis e navegação entre seções.
 - Recursos de acessibilidade, incluindo navegação por teclado, textos alternativos e foco visível.
+- Interface bilíngue (PT-BR/EN), com preferência de idioma persistida no navegador.
+- Metadados Open Graph e imagem de compartilhamento para redes sociais.
+- Integração com Vercel Web Analytics.
+- Validação automatizada por GitHub Actions em pushes e pull requests para `main`.
 
 ## Projetos em destaque
 
@@ -50,11 +61,13 @@ A aplicação é estruturada em componentes reutilizáveis e seções independen
 
 ```text
 portfolio/
-├── public/                # Currículo em PDF e favicon
+├── .github/workflows/     # Integração contínua
+├── public/                # Currículo, favicon e imagem Open Graph
 ├── src/
 │   ├── assets/images/     # Capturas de tela dos projetos
 │   ├── components/        # Componentes reutilizáveis da interface
 │   ├── data/              # Perfil, tecnologias, experiências e projetos
+│   ├── i18n/              # Traduções e contexto de idioma
 │   ├── sections/          # Seções do portfólio
 │   ├── App.jsx            # Composição da aplicação
 │   ├── App.css            # Estilos da estrutura principal
@@ -83,7 +96,7 @@ Clone o repositório e instale as dependências:
 ```bash
 git clone https://github.com/eduardofelipe0/portfolio.git
 cd portfolio
-npm install
+npm ci
 ```
 
 Inicie o ambiente de desenvolvimento:
@@ -102,11 +115,21 @@ Acesse o endereço informado no terminal, normalmente `http://localhost:5173`.
 | `npm run build` | Gera a versão otimizada para produção na pasta `dist/`. |
 | `npm run preview` | Permite visualizar localmente o build de produção. |
 
+## Internacionalização
+
+O seletor PT/EN no cabeçalho alterna os textos de todas as seções, incluindo navegação, descrições e legendas dos projetos. O idioma escolhido é persistido no navegador. O parâmetro `?lang=en` permite compartilhar diretamente a interface em inglês. Os documentos e as capturas de tela originais permanecem em português.
+
+## Integração contínua (CI)
+
+O workflow `.github/workflows/ci.yml` utiliza Node.js 22, instala as dependências com `npm ci` e executa `npm run lint` e `npm run build` em pushes e pull requests destinados à branch `main`. Também pode ser iniciado manualmente pela aba Actions.
+
 ## Deploy
 
 A aplicação está hospedada na [Vercel](https://vercel.com/), com integração ao GitHub e deploy automatizado a partir das alterações enviadas à branch principal (`main`).
 
 O processo de publicação inclui a instalação das dependências, a execução do comando `npm run build` e a disponibilização dos arquivos estáticos gerados na pasta `dist/`, com acesso via HTTPS.
+
+A integração Git da Vercel realiza a entrega contínua de forma independente das verificações de CI. O Web Analytics é integrado pelo pacote `@vercel/analytics`; a coleta depende da ativação do recurso no painel da Vercel.
 
 ## Contato
 

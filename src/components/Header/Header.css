@@ -106,3 +106,9 @@
     display: block;
   }
 }
+
+.language-switch { display: inline-flex; flex-shrink: 0; border: 1px solid var(--color-border); border-radius: 8px; padding: 3px; gap: 2px; }
+.language-switch button { background: transparent; color: var(--color-text-secondary); border: 0; border-radius: 5px; padding: 5px 8px; font: 600 .75rem var(--font-code); }
+.language-switch button[aria-pressed="true"] { background: #203754; color: var(--color-text); }
+@media (max-width: 1100px) { .desktop-nav { display: none; } .mobile-menu { display: block; } .language-switch { margin-left: auto; } .header-inner { gap: 12px; } }
+@media (max-width: 420px) { .header-inner { gap: 6px; } .brand { gap: 6px; font-size: .82rem; } .header-inner.container { padding-inline: 12px; } .language-switch button { padding: 5px 6px; } }

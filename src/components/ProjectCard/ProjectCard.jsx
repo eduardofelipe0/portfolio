@@ -1,24 +1,26 @@
+import { useLanguage } from '../../i18n/useLanguage';
 import { useEffect, useState } from 'react';
 import Icon from '../Icon/Icon';
 import './ProjectCard.css';
 
 function ProjectVisual({ project, onOpen }) {
+  const { t } = useLanguage();
   if (project.coverImage) {
     return (
       <button
         type="button"
         className={`project-visual project-visual-button theme-${project.theme}`}
         onClick={onOpen}
-        aria-label={`Abrir galeria do projeto ${project.title}`}
+        aria-label={`${t("Abrir galeria do projeto")} ${t(project.title)}`}
       >
         <img
           src={project.coverImage}
-          alt={`Prévia do projeto ${project.title}`}
+          alt={`${t("Prévia do projeto")} ${t(project.title)}`}
           className="project-cover-image"
         />
         <span className="visual-number">PROJECT / {project.number}</span>
-        <span className="visual-gallery-badge">{project.screenshots.length} telas</span>
-        <span className="visual-caption">Clique para ampliar</span>
+        <span className="visual-gallery-badge">{project.screenshots.length} {t("telas")}</span>
+        <span className="visual-caption">{t("Clique para ampliar")}</span>
       </button>
     );
   }
@@ -41,6 +43,7 @@ function ProjectVisual({ project, onOpen }) {
 }
 
 function ProjectGalleryModal({ project, selectedImage, setSelectedImage, onClose }) {
+  const { t } = useLanguage();
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -59,32 +62,32 @@ function ProjectGalleryModal({ project, selectedImage, setSelectedImage, onClose
 
   return (
     <div className="project-modal-overlay" onClick={onClose} role="presentation">
-      <div className="project-modal" onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label={`Galeria do projeto ${project.title}`}>
+      <div className="project-modal" onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label={`${t("Galeria do projeto")} ${t(project.title)}`}>
         <div className="project-modal-header">
           <div>
-            <p className="project-modal-kicker">Capturas reais do sistema</p>
-            <h4>{project.title}</h4>
+            <p className="project-modal-kicker">{t("Capturas reais do sistema")}</p>
+            <h4>{t(project.title)}</h4>
           </div>
-          <button type="button" className="project-modal-close" onClick={onClose} aria-label="Fechar galeria">
+          <button type="button" className="project-modal-close" onClick={onClose} aria-label={t("Fechar galeria")}>
             <Icon name="close" size={18} />
           </button>
         </div>
 
         <div className="project-modal-body">
           <figure className="project-modal-figure">
-            <img src={selectedImage.src} alt={selectedImage.alt} className="project-modal-main-image" />
+            <img src={selectedImage.src} alt={t(selectedImage.alt)} className="project-modal-main-image" />
             <figcaption>
-              <strong>{selectedImage.label}</strong>
-              <span>{selectedImage.description}</span>
+              <strong>{t(selectedImage.label)}</strong>
+              <span>{t(selectedImage.description)}</span>
             </figcaption>
           </figure>
 
           <aside className="project-modal-sidebar">
             <div className="project-modal-meta">
-              <p>{project.description}</p>
+              <p>{t(project.description)}</p>
               <ul className="tags">
                 {project.stack.map((tech) => (
-                  <li key={tech}>{tech}</li>
+                  <li key={tech}>{t(tech)}</li>
                 ))}
               </ul>
             </div>
@@ -96,10 +99,10 @@ function ProjectGalleryModal({ project, selectedImage, setSelectedImage, onClose
                   key={image.src}
                   className={`project-thumbnail ${selectedImage.src === image.src ? 'is-active' : ''}`}
                   onClick={() => setSelectedImage(image)}
-                  aria-label={`Visualizar ${image.label}`}
+                  aria-label={`${t("Visualizar")} ${t(image.label)}`}
                 >
-                  <img src={image.src} alt={image.alt} />
-                  <span>{image.label}</span>
+                  <img src={image.src} alt={t(image.alt)} />
+                  <span>{t(image.label)}</span>
                 </button>
               ))}
             </div>
@@ -111,6 +114,7 @@ function ProjectGalleryModal({ project, selectedImage, setSelectedImage, onClose
 }
 
 export default function ProjectCard({ project }) {
+  const { t } = useLanguage();
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(project.screenshots?.[0] || null);
 
@@ -127,23 +131,23 @@ export default function ProjectCard({ project }) {
       <ProjectVisual project={project} onOpen={openGallery} />
 
       <div className="project-content">
-        <p className="project-category">{project.category}</p>
-        <h3>{project.title}</h3>
-        <p className="project-description">{project.description}</p>
+        <p className="project-category">{t(project.category)}</p>
+        <h3>{t(project.title)}</h3>
+        <p className="project-description">{t(project.description)}</p>
 
         <ul className="tags">
           {project.stack.map((tech) => (
-            <li key={tech}>{tech}</li>
+            <li key={tech}>{t(tech)}</li>
           ))}
         </ul>
 
         <details className="project-details">
           <summary>
-            Detalhes do projeto <span aria-hidden="true">+</span>
+            {t("Detalhes do projeto")} <span aria-hidden="true">+</span>
           </summary>
           <ul>
             {project.features.map((feature) => (
-              <li key={feature}>{feature}</li>
+              <li key={feature}>{t(feature)}</li>
             ))}
           </ul>
         </details>
@@ -151,19 +155,19 @@ export default function ProjectCard({ project }) {
         <div className="project-links">
           {project.screenshots?.length ? (
             <button type="button" className="project-link-button" onClick={openGallery}>
-              Ver telas <Icon name="external" size={14} />
+              {t("Ver telas")} <Icon name="external" size={14} />
             </button>
           ) : null}
 
           {project.repository ? (
             <a href={project.repository} target="_blank" rel="noreferrer">
-              <Icon name="github" size={17} /> Código <Icon name="external" size={14} />
+              <Icon name="github" size={17} /> {t("Código")} <Icon name="external" size={14} />
             </a>
           ) : null}
 
           {project.demo ? (
             <a href={project.demo} target="_blank" rel="noreferrer">
-              {project.demoLabel || 'Acessar projeto'} <Icon name="external" size={15} />
+              {t(project.demoLabel || 'Acessar projeto')} <Icon name="external" size={15} />
             </a>
           ) : null}
         </div>
