@@ -1,8 +1,18 @@
 # Portfólio Profissional — Eduardo Felipe da Silva
 
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
 Portfólio profissional desenvolvido com React, JavaScript e Vite para apresentar minha trajetória como desenvolvedor de software, minhas competências técnicas, experiências profissionais e projetos.
 
 Sou bacharel em Ciência da Computação pela Universidade Federal Rural de Pernambuco (UFRPE), com dois anos de experiência em desenvolvimento Full-Stack, atuando na construção e manutenção de aplicações web. Tenho foco em desenvolvimento Back-End com Python, Django, Java e Spring Boot, além de experiência com tecnologias Front-End e bancos de dados relacionais.
+
+## Portfólio online
+
+**[Acessar portfólio — eduardo-felipe.vercel.app](https://eduardo-felipe.vercel.app)**
 
 ## Tecnologias utilizadas
 
@@ -16,6 +26,7 @@ Sou bacharel em Ciência da Computação pela Universidade Federal Rural de Pern
 | SVG e WebP | Ícones e imagens das aplicações apresentadas |
 | ESLint | Análise estática e padronização do código |
 | Git e GitHub | Controle de versão e gerenciamento do código-fonte |
+| Vercel | Hospedagem em produção e deploy automatizado |
 
 ## Funcionalidades
 
@@ -55,6 +66,7 @@ portfolio/
 ├── eslint.config.js
 ├── vite.config.js
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
@@ -92,11 +104,18 @@ Acesse o endereço informado no terminal, normalmente `http://localhost:5173`.
 | `npm run build` | Gera a versão otimizada para produção na pasta `dist/`. |
 | `npm run preview` | Permite visualizar localmente o build de produção. |
 
+## Deploy
+
+A aplicação está hospedada na [Vercel](https://vercel.com/), com integração ao GitHub e deploy automatizado a partir das alterações enviadas à branch principal (`main`).
+
+O processo de publicação inclui a instalação das dependências, a execução do comando `npm run build` e a disponibilização dos arquivos estáticos gerados na pasta `dist/`, com acesso via HTTPS.
+
 ## Contato
 
 **Eduardo Felipe da Silva**  
 Desenvolvedor Back-End | Experiência Full-Stack
 
+- [Portfólio](https://eduardo-felipe.vercel.app)
 - [LinkedIn](https://www.linkedin.com/in/eduardo-fsilva/)
 - [GitHub](https://github.com/eduardofelipe0)
 - [E-mail](mailto:du.felipesilva@gmail.com)
